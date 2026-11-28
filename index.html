@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>BOOKVERSE — Interactive Digital Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bookverse home"><span class="brand-mark">B</span><span>BOOKVERSE</span></a>
+      <div class="topbar-note">A quiet place to turn pages</div>
+      <button class="icon-button" id="aboutBtn" title="About Bookverse" aria-label="About">?</button>
+    </header>
+
+    <main id="libraryView" class="library-view">
+      <section class="library-intro">
+        <p class="eyebrow">THE DIGITAL READING ROOM</p>
+        <h1>Stories deserve<br><em>to be held.</em></h1>
+        <p class="intro-copy">A little closer to the feeling of opening a real book.<br>Choose a story, settle in, and turn the pages.</p>
+      </section>
+      <section class="shelf-section">
+        <div class="shelf-heading">
+          <div><p class="eyebrow">FEATURED COLLECTION</p><h2>Your reading shelf</h2></div>
+          <span class="collection-count">01 BOOK</span>
+        </div>
+        <article class="book-card">
+          <div class="book-art-wrap">
+            <div class="book-art" role="img" aria-label="Book cover: The Art of Slow Living">
+              <div class="cover-lines"></div>
+              <div class="cover-kicker">A BOOK ABOUT ATTENTION</div>
+              <div class="cover-title">The Art of<br><i>Slow Living</i></div>
+              <div class="cover-symbol"><span></span><span></span><span></span></div>
+              <div class="cover-author">MIRA ELLISON</div>
+              <div class="cover-spine"></div>
+            </div>
+            <div class="book-shadow"></div>
+          </div>
+          <div class="book-details">
+            <span class="tag">ESSAY · 5 CHAPTERS</span>
+            <h3>The Art of Slow Living</h3>
+            <p class="author">Mira Ellison</p>
+            <p class="description">A gentle invitation to notice the small things, reclaim your attention, and find a little more room in the everyday.</p>
+            <div class="book-meta"><span>~ 8 min read</span><span>•</span><span>20 pages</span></div>
+            <button class="primary-button" id="readBtn">Read book <span>↗</span></button>
+          </div>
+        </article>
+      </section>
+      <footer class="library-footer"><span>BOOKVERSE / 2026</span><span>Made for slower moments.</span></footer>
+    </main>
+
+    <main id="readerView" class="reader-view hidden">
+      <div class="reader-header">
+        <button class="back-button" id="backBtn"><span>←</span> Library</button>
+        <div class="reader-title"><span>The Art of Slow Living</span><small>MIRA ELLISON</small></div>
+        <button class="icon-button fullscreen-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+      </div>
+      <div class="reader-stage">
+        <div class="scene" id="bookScene">
+          <div id="book" class="book">
+            <div class="ground"></div><div class="stack sL"></div><div class="stack sR"></div>
+            <div class="cast cL"></div><div class="cast cR"></div>
+          </div>
+        </div>
+        <button class="edge-nav prev-edge" id="prevEdge" aria-label="Previous page">‹</button>
+        <button class="edge-nav next-edge" id="nextEdge" aria-label="Next page">›</button>
+      </div>
+      <div class="reader-controls">
+        <div class="control-row">
+          <button class="control-button" id="prevBtn" aria-label="Previous page">← <span>Previous</span></button>
+          <div class="page-status"><span id="pageCurrent">1</span><span class="page-divider">/</span><span id="pageTotal">20</span></div>
+          <button class="control-button" id="nextBtn"><span>Next</span> →</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label"><span>BEGINNING</span><span id="progressText">5% READ</span><span>END</span></div>
+      </div>
+      <p class="reader-hint">Seret halaman, klik sisi buku, atau gunakan tombol panah</p>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal hidden" id="aboutModal">
+    <div class="modal-card"><button class="modal-close" id="closeModal">×</button><p class="eyebrow">ABOUT THE EXPERIENCE</p><h2>Read with your hands,<br>even on a screen.</h2><p>Bookverse is a small experiment in bringing the tactile ritual of reading to the digital space. Turn a page, take a breath, and stay awhile.</p><button class="primary-button" id="modalOk">Sounds good</button></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
