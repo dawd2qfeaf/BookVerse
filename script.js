@@ -67,6 +67,8 @@ function createPage(item,index){
   }
   page.innerHTML=content+number;return page;
 }
+// The page-turn engine pairs pages into leaves. Pad an odd page count with a blank page before building the leaves.
+if(pages.length%2!==0)pages.splice(pages.length-1,0,{type:'blank'});
 const pageEls=pages.map((p,i)=>{const e=createPage(p,i);e.classList.add(i%2?'pL':'pR');return e});
 
 
